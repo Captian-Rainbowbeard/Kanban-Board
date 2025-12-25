@@ -1,0 +1,181 @@
+<html>
+    <head>
+
+    </head>
+
+    <body>
+        <div id="kanbanwrapper">    
+            <div class="to-do">
+                <h3>Not Started</h3>
+
+                <div id="not-started-container">
+                    <!--add content here-->
+                    
+                </div>
+
+            <button id="add-items">Add Not Started</button>
+            <div class=""></div>
+            </div>
+            
+            <div class="doing">
+                <h3>In Progress</h3>
+
+                <div id="in-progress-container">
+                    <!--add content here-->
+                </div>
+
+                <button id="in-progress">Add In Progress</button>
+            </div>
+            <div class="done">
+                <h3>Completed</h3>
+
+                <div id="completed-container">
+                    <!--add content here-->
+                </div>
+
+                <button id="add-done">Add Done</button>    
+            </div>
+            <div class="doing">
+        
+            </div>
+        </div>
+    </body>   
+    <style>
+        body{
+            justify-content: center;
+            padding:10px;
+            display: flex;
+        }
+        #kanbanwrapper{
+            background-color: rgb(78, 233, 148);
+            display:grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding:30px;
+            width: 80%;
+            border-radius: 10px;
+            align-items: start;
+            height: fit-content;
+        }
+        .to-do, .doing, .done{
+            padding:20px;
+            justify-content: center;
+            font-family: poppins;
+            color:white;
+            font-size: 30px;
+        }
+
+        .card{
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-left: 20px;
+            padding-right: 20px;
+            background-color: white;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        .card .inputfield{
+            padding: 10px;
+            width: 100%;
+            border: none;
+        }
+
+        button{
+            padding-top:10px;
+            padding-bottom:10px;
+            padding-left:20px;
+            padding-right:20px;
+            /*make the widtth as wide as the container*/
+            width:100%;
+            border: none;
+            border-radius: 5px;
+            background-color: rgb(25, 109, 133);
+            color: white;
+            font-family: poppins;
+            font-weight: 400;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style> 
+    <script>
+        const notstartedbutton = document.getElementById("add-items");
+        const inprogressbutton = document.getElementById("in-progress");
+        const donebutton = document.getElementById("add-done");
+        notstartedbutton.addEventListener('click',()=>{
+            //let todotext = prompt("enter the to do task","do my homework");
+           // let body = document.querySelector('body');
+            let todocontainerselector = document.getElementById("not-started-container");
+            const newCard = document.createElement("div");
+            newCard.classList.add("card");
+            newCard.draggable = "true"; 
+
+            newCard.addEventListener('dragstart', () => {
+            newCard.classList.add('dragging');
+                });
+            newCard.addEventListener('dragend', () => {
+            newCard.classList.remove('dragging');
+                });
+            const text = document.createElement("input");
+            text.type = "text";
+            text.classList.add("inputfield");
+
+            newCard.append(text);
+            todocontainerselector.append(newCard);
+
+                })
+
+        inprogressbutton.addEventListener('click',()=>{
+            let inprogresscontainerselector = document.getElementById("in-progress-container");
+            const newCard = document.createElement("div");
+            newCard.classList.add("card");
+            newCard.draggable = "true"; 
+
+
+            const text = document.createElement("input");
+            text.type = "text";
+            text.classList.add("inputfield");
+
+            newCard.append(text);
+            inprogresscontainerselector.append(newCard);
+        })
+
+        donebutton.addEventListener('click',()=>{
+            let donecontainerselector = document.getElementById("completed-container");
+            const newCard = document.createElement("div");
+            newCard.classList.add("card");
+            newCard.draggable = "true"; 
+
+
+            const text = document.createElement("input");
+            text.type = "text";
+            text.classList.add("inputfield");
+
+            newCard.append(text);
+            donecontainerselector.append(newCard);
+        })
+
+        // 1. Select all three containers where cards can live
+        const containers = document.querySelectorAll('#not-started-container, #in-progress-container, #completed-container');
+
+        // 2. Loop through each container
+        containers.forEach(container => {
+            
+            // The 'dragover' event fires repeatedly while you hover a draggable item over the container
+            container.addEventListener('dragover', (e) => {
+                
+                // IMPORTANT: This allows dropping. Default behavior is to NOT allow drops.
+                e.preventDefault(); 
+                
+                // 3. Find the card currently being dragged
+                const draggable = document.querySelector('.dragging');
+                
+                // 4. Append it to the container we are hovering over
+                // Note: In DOM manipulation, append() MOVES an element if it already exists.
+                // It does not copy it.
+                container.append(draggable);
+            });
+        });
+
+    </script>
+</html>
